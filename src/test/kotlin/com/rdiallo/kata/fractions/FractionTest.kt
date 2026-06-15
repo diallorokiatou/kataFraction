@@ -28,6 +28,24 @@ class FractionTest : StringSpec({
         (Fraction(4, 7) / Fraction(2, 7)) shouldBe Fraction(2, 1)
     }
 
+    "Addition with same denominator should be addition of numerator" {
+        checkAll(genA = Arb.int(1..10), genB = Arb.int(1..10)) { num1, num2 ->
+            Fraction(num1, 7) + Fraction(num2, 7) shouldBe Fraction(num1 + num2, 7)
+        }
+    }
+
+    "Subtraction with same denominator should be subtract of numerator" {
+        checkAll(genA = Arb.int(1..10), genB = Arb.int(1..10)) { num1, num2 ->
+            Fraction(num1, 7) - Fraction(num2, 7) shouldBe Fraction(num1 - num2, 7)
+        }
+    }
+
+    "Multiplication should multiplication of numerator and multiplication of denominator" {
+        checkAll(Arbs.fraction, Arbs.fraction) { fraction1, fraction2 ->
+            fraction1 * fraction2 shouldBe Fraction(fraction1.numerator * fraction2.numerator, fraction1.denominator * fraction2.denominator)
+        }
+    }
+
     "Addition should be commutative" {
         checkAll(Arbs.fraction, Arbs.fraction) { f1, f2 ->
             f1 + f2 shouldBe f2 + f1
